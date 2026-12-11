@@ -136,15 +136,15 @@ export default function CategoryBrowser({ categoryPath }: { categoryPath: string
               ) : (
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(258px,1fr))] sm:gap-5">
                   {products.map((product) => (
-                    <article key={product.id} className="overflow-hidden rounded-[18px] border border-[var(--line)] bg-[var(--surface)]">
+                    <Link key={product.id} href={`/products/items/${product.id}`} className="group overflow-hidden rounded-[18px] border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] no-underline transition-transform hover:-translate-y-1">
                       <div className="relative aspect-[4/3] bg-[var(--surface2)]">
-                        <Image src={product.image} alt={product.name} fill sizes="(max-width: 639px) 50vw, (max-width: 1023px) 50vw, 400px" className="object-cover" />
+                        <Image src={product.image} alt={product.name} fill sizes="(max-width: 639px) 50vw, (max-width: 1023px) 50vw, 400px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                       </div>
                       <div className="p-4 sm:p-5">
                         <h2 className="m-0 text-base sm:text-lg">{product.name}</h2>
                         <p className="mb-0 mt-2 font-bold">NT${product.price.toLocaleString('zh-Hant-TW')}</p>
                       </div>
-                    </article>
+                    </Link>
                   ))}
                 </div>
               )

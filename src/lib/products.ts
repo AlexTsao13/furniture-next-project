@@ -64,6 +64,14 @@ export function getProductsByCategoryId(categoryId: string): Product[] {
   return PRODUCTS.filter((product) => PRODUCT_CATEGORY_IDS[product.id] === categoryId);
 }
 
+export function getProductById(productId: string): Product | undefined {
+  return PRODUCTS.find((product) => product.id === productId);
+}
+
+export function getProductCategoryId(productId: string): string | undefined {
+  return PRODUCT_CATEGORY_IDS[productId];
+}
+
 export const formatPrice = (n: number) => `NT$${n.toLocaleString('zh-Hant-TW')}`;
 
 export const stars = (r: number) => {
