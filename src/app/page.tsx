@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { PRODUCTS, CATEGORIES, Product, formatPrice } from '../lib/products';
 import { useShop } from '../lib/store';
 import ProductCard from '../components/ProductCard';
@@ -131,9 +132,9 @@ export default function Home() {
             過成喜歡的樣子
           </h1>
           <p className="mb-6 text-base leading-[1.7] opacity-[0.94]">嚴選實木與天然織物，從沙發、餐桌到床架，一件一件陪你把家慢慢住成自己的模樣。</p>
-          <a href="#shop" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-[26px] font-bold text-[#1d1b18]">
-            逛逛新品 ↓
-          </a>
+          <Link href="/products" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-[26px] font-bold text-[#1d1b18] no-underline">
+            依分類逛逛 →
+          </Link>
           <div className="mt-[30px] flex flex-wrap gap-[26px]">
             <div>
               <b className="block text-xl">12,000+</b>
