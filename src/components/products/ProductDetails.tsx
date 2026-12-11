@@ -2,52 +2,25 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useShop } from '../../lib/store';
-import type { Product } from '../../lib/products';
-
-type ProductDetail = Product & { categoryId: string };
+import { fetchProduct, queryKeys } from '../../lib/queries';
 
 export default function ProductDetails({ productId }: { productId: string }) {
-  const [product, setProduct] = useState<ProductDetail | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const productQuery = useQuery({
+    queryKey: queryKeys.product(productId),
+    queryFn: () => fetchProduct(productId),
+  });
+  const product = productQuery.data;
+  const loading = productQuery.isPending;
+  const error = productQuery.error?.message ?? '';
   const [colour, setColour] = useState('');
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const addToCart = useShop((state) => state.addToCart);
 
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function loadProduct() {
-      setLoading(true);
-      setError('');
-      setProduct(null);
-      setAdded(false);
-
-      try {
-        const response = await fetch(`/api/products/${encodeURIComponent(productId)}`, {
-          signal: controller.signal,
-        });
-        const result: { data?: ProductDetail; error?: string } = await response.json();
-        if (!response.ok || !result.data) {
-          throw new Error(result.error ?? '商品載入失敗，請稍後再試。');
-        }
-        setProduct(result.data);
-        setColour(result.data.colours[0] ?? '');
-      } catch (cause) {
-        if (!controller.signal.aborted) {
-          setError(cause instanceof Error ? cause.message : '商品載入失敗，請稍後再試。');
-        }
-      } finally {
-        if (!controller.signal.aborted) setLoading(false);
-      }
-    }
-
-    void loadProduct();
-    return () => controller.abort();
-  }, [productId]);
+  const selectedColour = product?.colours.includes(colour) ? colour : product?.colours[0] ?? '';
 
   return (
     <>
@@ -95,8 +68,8 @@ export default function ProductDetails({ productId }: { productId: string }) {
                       type="button"
                       onClick={() => { setColour(item); setAdded(false); }}
                       aria-label={`顏色選項 ${index + 1}`}
-                      aria-pressed={colour === item}
-                      className={`grid h-10 w-10 place-items-center rounded-full border-2 bg-transparent p-1 ${colour === item ? 'border-[var(--accent)]' : 'border-transparent'}`}
+                      aria-pressed={selectedColour === item}
+                      className={`grid h-10 w-10 place-items-center rounded-full border-2 bg-transparent p-1 ${selectedColour === item ? 'border-[var(--accent)]' : 'border-transparent'}`}
                     >
                       <span className="h-full w-full rounded-full border border-[var(--line)]" style={{ backgroundColor: item }} />
                     </button>
@@ -121,8 +94,8 @@ export default function ProductDetails({ productId }: { productId: string }) {
                 </div>
                 <button
                   type="button"
-                  disabled={product.stock === 0 || !colour}
-                  onClick={() => { addToCart(product.id, colour, qty); setAdded(true); }}
+                  disabled={product.stock === 0 || !selectedColour}
+                  onClick={() => { addToCart(product.id, selectedColour, qty); setAdded(true); }}
                   className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-[var(--accent)] px-6 font-bold text-[var(--accent-ink)] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   加入購物車

@@ -2,14 +2,9 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import type { CategoryNode } from '../../lib/categories';
-import type { Product } from '../../lib/products';
-
-interface ApiResult<T> {
-  data?: T;
-  error?: string;
-}
+import { fetchCategories, fetchProductsByCategory, queryKeys } from '../../lib/queries';
 
 function findCategoryTrail(tree: CategoryNode[], path: string[]): CategoryNode[] | undefined {
   const trail: CategoryNode[] = [];
@@ -26,56 +21,22 @@ function findCategoryTrail(tree: CategoryNode[], path: string[]): CategoryNode[]
 }
 
 export default function CategoryBrowser({ categoryPath }: { categoryPath: string[] }) {
-  const [trail, setTrail] = useState<CategoryNode[] | undefined>();
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function loadCategory() {
-      setLoading(true);
-      setError('');
-
-      try {
-        const categoryResponse = await fetch('/api/categories', { signal: controller.signal });
-        const categoryResult: ApiResult<CategoryNode[]> = await categoryResponse.json();
-        if (!categoryResponse.ok || !categoryResult.data) {
-          throw new Error(categoryResult.error ?? '分類資料載入失敗，請稍後再試。');
-        }
-
-        const categoryTrail = findCategoryTrail(categoryResult.data, categoryPath);
-        setTrail(categoryTrail);
-        setProducts([]);
-
-        const currentCategory = categoryTrail?.at(-1);
-        if (!currentCategory || currentCategory.children.length > 0) return;
-
-        const productResponse = await fetch(
-          `/api/products?categoryId=${encodeURIComponent(currentCategory.id)}`,
-          { signal: controller.signal },
-        );
-        const productResult: ApiResult<Product[]> = await productResponse.json();
-        if (!productResponse.ok || !productResult.data) {
-          throw new Error(productResult.error ?? '商品載入失敗，請稍後再試。');
-        }
-        setProducts(productResult.data);
-      } catch (cause) {
-        if (!controller.signal.aborted) {
-          setError(cause instanceof Error ? cause.message : '資料載入失敗，請稍後再試。');
-        }
-      } finally {
-        if (!controller.signal.aborted) setLoading(false);
-      }
-    }
-
-    void loadCategory();
-    return () => controller.abort();
-  }, [categoryPath]);
-
+  const categoriesQuery = useQuery({
+    queryKey: queryKeys.categories,
+    queryFn: fetchCategories,
+    staleTime: 5 * 60 * 1000,
+  });
+  const trail = categoriesQuery.data ? findCategoryTrail(categoriesQuery.data, categoryPath) : undefined;
   const currentCategory = trail?.at(-1);
   const isLeaf = Boolean(currentCategory && currentCategory.children.length === 0);
+  const productsQuery = useQuery({
+    queryKey: queryKeys.productsByCategory(currentCategory?.id ?? ''),
+    queryFn: () => fetchProductsByCategory(currentCategory!.id),
+    enabled: isLeaf,
+  });
+  const products = productsQuery.data ?? [];
+  const loading = categoriesQuery.isPending || (isLeaf && productsQuery.isPending);
+  const error = categoriesQuery.error ?? (isLeaf ? productsQuery.error : null);
 
   return (
     <>
@@ -110,7 +71,7 @@ export default function CategoryBrowser({ categoryPath }: { categoryPath: string
           <p role="status" className="py-16 text-center text-[var(--muted)]">正在載入分類…</p>
         ) : error ? (
           <div role="alert" className="rounded-[18px] border border-[var(--line)] bg-[var(--surface)] px-5 py-12 text-center">
-            <p className="mb-5 text-[var(--muted)]">{error}</p>
+            <p className="mb-5 text-[var(--muted)]">{error.message}</p>
             <Link href="/products" className="font-bold text-[var(--ink)]">回到商品分類</Link>
           </div>
         ) : !currentCategory ? (
