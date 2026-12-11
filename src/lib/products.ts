@@ -42,6 +42,28 @@ export const PRODUCTS: Product[] = [
   { id: 'bookshelf', name: '開放式實木書櫃', category: '書房', price: 18900, rating: 4.7, reviews: 59, material: '橡木・可調層板', size: 'W120 × D32 × H200 cm', stock: 6, badge: '新品', description: '層板高度自由調整，精裝書、黑膠、收藏品都放得下。背板鏤空，靠牆不壓迫。', colours: ['#c8a87e', '#5d4030'], image: '/images/product-14.jpg' },
 ];
 
+/** 暫用分類對應，商品範圍確認後再依正式品項調整。 */
+export const PRODUCT_CATEGORY_IDS: Record<string, string> = {
+  'cloud-sofa': 'category-three-seat-sofas',
+  'l-sofa': 'category-l-shaped-sofas',
+  'leather-sofa': 'category-two-seat-sofas',
+  'lounge-chair': 'category-lounge-chairs',
+  'dining-set': 'category-dining-sets',
+  'dining-chair': 'category-dining-chairs',
+  'coffee-table': 'category-coffee-tables',
+  sideboard: 'category-sideboards',
+  'arc-lamp': 'category-floor-lamps',
+  'bed-frame': 'category-bed-frames',
+  wardrobe: 'category-wardrobes',
+  nightstand: 'category-nightstands',
+  desk: 'category-desks',
+  bookshelf: 'category-bookcases',
+};
+
+export function getProductsByCategoryId(categoryId: string): Product[] {
+  return PRODUCTS.filter((product) => PRODUCT_CATEGORY_IDS[product.id] === categoryId);
+}
+
 export const formatPrice = (n: number) => `NT$${n.toLocaleString('zh-Hant-TW')}`;
 
 export const stars = (r: number) => {
