@@ -1,0 +1,7 @@
+- [Parsing git output in scripts](git-output-parsing.md) — quotepath hides Chinese paths; numstat renames; diff vs merge-base; no-commit repo
+- [Stale async after selector switch](stale-async-on-switch.md) — old fetch writes new item's state; ref guards miss switch-render effects
+- [useEffect concise-body return](react-effect-concise-return.md) — scrollIntoView's Promise as clean-up blanks the page
+- [Duplicated rule drift](duplicated-rule-drift.md) — paired copies differ on garbage input
+- [Collab setup review](collab-setup-review.md) — pycache not ignored, ignored-but-tracked file, empty status.md, prompt rule missing edge case
+- [Probing guard_bash](guard-bash-probing.md) — heredoc/quoted rm or git push text gets blocked; write probes to scratchpad, use Grep
+- [Next generated files](next-generated-files.md) — next build writes .next/cache/.tsbuildinfo, not root tsconfig.tsbuildinfo; port 3000 may be next start

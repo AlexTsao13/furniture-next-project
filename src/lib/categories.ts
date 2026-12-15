@@ -99,3 +99,54 @@ export function getCategoryByPath(categoryPath: string[]): CategoryNode | undefi
 
   return current;
 }
+
+/** 從大類到指定分類的路徑，例如 [桌子, 書桌]；找不到時回傳 undefined。 */
+export function getCategoryTrail(categoryId: string): CategoryNode[] | undefined {
+  const visit = (nodes: CategoryNode[], trail: CategoryNode[]): CategoryNode[] | undefined => {
+    for (const node of nodes) {
+      const next = [...trail, node];
+      if (node.id === categoryId) return next;
+      const match = visit(node.children, next);
+      if (match) return match;
+    }
+    return undefined;
+  };
+
+  return visit(CATEGORY_TREE, []);
+}
+
+/** 依網址的 slug 陣列找出分類路徑，例如 ['tables', 'desks']。 */
+export function getCategoryTrailByPath(path: string[]): CategoryNode[] | undefined {
+  if (path.length === 0) return undefined;
+
+  const trail: CategoryNode[] = [];
+  let nodes = CATEGORY_TREE;
+
+  for (const slug of path) {
+    const category = nodes.find((node) => node.slug === slug);
+    if (!category) return undefined;
+    trail.push(category);
+    nodes = category.children;
+  }
+
+  return trail;
+}
+
+/** 所有分類頁的 slug 路徑，給分類頁預先產生使用。 */
+export function getAllCategoryPaths(): string[][] {
+  const paths: string[][] = [];
+  const visit = (nodes: CategoryNode[], parent: string[]) => {
+    for (const node of nodes) {
+      const path = [...parent, node.slug];
+      paths.push(path);
+      visit(node.children, path);
+    }
+  };
+
+  visit(CATEGORY_TREE, []);
+  return paths;
+}
+
+export function categoryHref(trail: CategoryNode[]): string {
+  return `/products/categories/${trail.map((node) => node.slug).join('/')}`;
+}

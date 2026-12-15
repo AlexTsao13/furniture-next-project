@@ -11,10 +11,14 @@
   --color-mujing-walnut: #8a5a3b;
   --color-mujing-sale: #b3402a;
   --color-mujing-gold: #d99a2b;
-  --font-serif: 'Noto Serif TC', serif;
-  --font-sans: 'Noto Sans TC', system-ui, sans-serif;
   --radius-mujing: 18px;
   --shadow-mujing: 0 18px 45px rgba(29, 27, 24, 0.14);
+}
+
+/* next/font 把字型變數掛在 <html> 上；inline 讓 Tailwind 直接使用變數值。 */
+@theme inline {
+  --font-serif: var(--font-noto-serif-tc), serif;
+  --font-sans: var(--font-noto-sans-tc), system-ui, sans-serif;
 }
 
 @layer base {
@@ -57,12 +61,12 @@
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: "Noto Sans TC", system-ui, sans-serif;
+    font-family: var(--font-noto-sans-tc), system-ui, sans-serif;
   }
   h1,
   h2,
   h3 {
-    font-family: "Noto Serif TC", serif;
+    font-family: var(--font-noto-serif-tc), serif;
   }
   button,
   input,
