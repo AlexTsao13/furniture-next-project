@@ -39,15 +39,6 @@ const SERVICES = [
   },
 ];
 
-const SKILLS = ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'RWD'];
-const WORKS = ['家具電商網站（本站）', '股票討論論壇（Stock Forum）', '天氣查詢網站', '待辦事項管理（To-do List）'];
-const FEATURES = [
-  '多層商品分類・搜尋與排序',
-  '商品詳情・顏色與數量選擇',
-  '購物車・優惠碼・免運門檻',
-  '伺服器計價的結帳流程・收藏清單',
-];
-
 // Server Component：商品與分類在 build 時就寫進 HTML，互動只交給卡片上的按鈕。
 export default function Home() {
   const featured = getFeaturedProducts();
@@ -177,40 +168,6 @@ export default function Home() {
           ))}
         </section>
 
-        <section className="mt-16 rounded-3xl bg-[var(--accent)] p-9 text-[var(--accent-ink)]" id="author" aria-labelledby="author-heading">
-          <h2 id="author-heading" className="m-0 mb-1.5 text-[clamp(22px,3vw,30px)]">
-            關於作者・Cao
-          </h2>
-          <p className="mb-[18px] max-w-[760px] leading-[1.8] opacity-[0.92]">
-            前端工程師，專注 React 與 Next.js。這個家具電商網站是我的作品之一，從商品瀏覽、購物車到結帳流程，完整實作電商核心功能，並針對手機與桌面做響應式設計。
-          </p>
-          <div className="grid gap-6 md:grid-cols-3">
-            <div>
-              <h3 className="m-0 mb-2.5 font-sans text-sm tracking-[0.18em] opacity-85">技術</h3>
-              {SKILLS.map((skill) => (
-                <span key={skill} className="mb-2 mr-1.5 inline-block rounded-full border border-current px-[13px] py-1 text-sm font-bold">
-                  {skill}
-                </span>
-              ))}
-            </div>
-            <div>
-              <h3 className="m-0 mb-2.5 font-sans text-sm tracking-[0.18em] opacity-85">作品</h3>
-              <ul className="m-0 list-disc pl-[18px] leading-[1.95] opacity-95">
-                {WORKS.map((work) => (
-                  <li key={work}>{work}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="m-0 mb-2.5 font-sans text-sm tracking-[0.18em] opacity-85">本站功能</h3>
-              <ul className="m-0 list-disc pl-[18px] leading-[1.95] opacity-95">
-                {FEATURES.map((feature) => (
-                  <li key={feature}>{feature}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
       </div>
     </div>
   );
