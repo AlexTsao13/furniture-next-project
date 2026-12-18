@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import ProductGridSkeleton from '../../components/products/ProductGridSkeleton';
-import SearchResults from '../../components/search/SearchResults';
+import ProductGridSkeleton from '@/components/products/ProductGridSkeleton';
+import SearchResults from '@/components/search/SearchResults';
 
 export const metadata: Metadata = {
   title: '全部商品',

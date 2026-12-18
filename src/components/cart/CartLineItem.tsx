@@ -2,10 +2,10 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { colourName, formatPrice } from '../../lib/format';
-import { qtyInCart, useShop } from '../../lib/store';
-import { useToast } from '../../lib/toast-store';
-import type { CartLine } from './useCartDetails';
+import { colourName, formatPrice } from '@/lib/format';
+import { qtyInCart, useShop } from '@/lib/store';
+import { useToast } from '@/lib/toast-store';
+import type { CartLine } from '@/components/cart/useCartDetails';
 
 export default function CartLineItem({ line, compact = false }: { line: CartLine; compact?: boolean }) {
   const { item, product, lineTotal } = line;

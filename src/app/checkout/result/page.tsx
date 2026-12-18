@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import OrderResult from '../../../components/checkout/OrderResult';
+import OrderResult from '@/components/checkout/OrderResult';
 
 export const metadata: Metadata = {
   title: '訂單成立',

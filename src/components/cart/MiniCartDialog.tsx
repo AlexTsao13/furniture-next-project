@@ -3,10 +3,10 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
-import { formatPrice } from '../../lib/format';
-import CartLineItem from './CartLineItem';
-import FreeShippingProgress from './FreeShippingProgress';
-import { useCartDetails } from './useCartDetails';
+import { formatPrice } from '@/lib/format';
+import CartLineItem from '@/components/cart/CartLineItem';
+import FreeShippingProgress from '@/components/cart/FreeShippingProgress';
+import { useCartDetails } from '@/components/cart/useCartDetails';
 
 const primaryLink =
   'inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[var(--accent)] px-[26px] font-bold text-[var(--accent-ink)]';

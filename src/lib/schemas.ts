@@ -1,6 +1,6 @@
 // 結帳表單與 API 共用的格式驗證。需要讀伺服器資料的檢查（商品、顏色、庫存、優惠碼）在 orders.ts。
 import { z } from 'zod';
-import { PRODUCT_SORTS } from './sort';
+import { PRODUCT_SORTS } from '@/lib/sort';
 
 export const PAYMENT_METHODS = ['信用卡', '貨到付款', 'LINE Pay', '分期付款'] as const;
 

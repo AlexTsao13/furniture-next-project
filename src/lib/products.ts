@@ -1,5 +1,5 @@
-import { getCategoryTrail } from './categories';
-import type { ProductSort } from './sort';
+import { getCategoryTrail } from '@/lib/categories';
+import type { ProductSort } from '@/lib/sort';
 
 export interface Product {
   id: string;

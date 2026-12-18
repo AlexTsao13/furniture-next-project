@@ -1,9 +1,9 @@
 import Form from 'next/form';
 import Link from 'next/link';
-import { CATEGORY_TREE } from '../../lib/categories';
-import CartButton from './CartButton';
-import FavouritesLink from './FavouritesLink';
-import { headerIconClass } from './headerStyles';
+import { CATEGORY_TREE } from '@/lib/categories';
+import CartButton from '@/components/layout/CartButton';
+import FavouritesLink from '@/components/layout/FavouritesLink';
+import { headerIconClass } from '@/components/layout/headerStyles';
 
 const NAV_ITEMS = [
   ...CATEGORY_TREE.map((category) => ({ href: `/products/categories/${category.slug}`, label: category.name })),

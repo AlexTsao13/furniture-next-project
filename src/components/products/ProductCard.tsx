@@ -1,9 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { formatPrice, stars } from '../../lib/format';
-import type { Product } from '../../lib/products';
-import AddToCartButton from './AddToCartButton';
-import FavouriteButton from './FavouriteButton';
+import { formatPrice, stars } from '@/lib/format';
+import type { Product } from '@/lib/products';
+import AddToCartButton from '@/components/products/AddToCartButton';
+import FavouriteButton from '@/components/products/FavouriteButton';
 
 // 沒有 'use client'：Server Component 與 Client Component 都能直接使用，互動部分交給兩個按鈕。
 export default function ProductCard({ product }: { product: Product }) {

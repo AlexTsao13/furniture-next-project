@@ -1,5 +1,5 @@
 // 前後端共用的計價規則。只能有 import type，讓 Node 可以直接執行這個檔案做檢查。
-import type { Coupon } from './coupons';
+import type { Coupon } from '@/lib/coupons';
 
 /** 折扣後金額達到這個數字就免運 */
 export const FREE_SHIPPING_THRESHOLD = 15000;

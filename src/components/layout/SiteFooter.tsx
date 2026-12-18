@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { CATEGORY_TREE } from '../../lib/categories';
-import NewsletterForm from './NewsletterForm';
+import { CATEGORY_TREE } from '@/lib/categories';
+import NewsletterForm from '@/components/layout/NewsletterForm';
 
 const footerLink = 'block text-sm leading-[1.9] text-[var(--muted)] hover:text-[var(--ink)]';
 

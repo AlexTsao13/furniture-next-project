@@ -4,10 +4,10 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import Form from 'next/form';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { fetchProducts, queryKeys } from '../../lib/queries';
-import { DEFAULT_SORT, PRODUCT_SORTS, SORT_LABELS, type ProductSort } from '../../lib/sort';
-import ProductCard from '../products/ProductCard';
-import ProductGridSkeleton from '../products/ProductGridSkeleton';
+import { fetchProducts, queryKeys } from '@/lib/queries';
+import { DEFAULT_SORT, PRODUCT_SORTS, SORT_LABELS, type ProductSort } from '@/lib/sort';
+import ProductCard from '@/components/products/ProductCard';
+import ProductGridSkeleton from '@/components/products/ProductGridSkeleton';
 
 const isProductSort = (value: string | null): value is ProductSort =>
   PRODUCT_SORTS.includes(value as ProductSort);

@@ -1,4 +1,4 @@
-import { findCoupon } from '../../../../lib/coupons';
+import { findCoupon } from '@/lib/coupons';
 
 export async function GET(
   _request: Request,

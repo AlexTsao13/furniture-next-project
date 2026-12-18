@@ -1,5 +1,5 @@
-import { createOrder } from '../../../lib/orders';
-import { createOrderSchema } from '../../../lib/schemas';
+import { createOrder } from '@/lib/orders';
+import { createOrderSchema } from '@/lib/schemas';
 
 export async function POST(request: Request) {
   let body: unknown;

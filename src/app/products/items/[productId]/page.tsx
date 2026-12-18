@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import Breadcrumbs from '../../../../components/categories/Breadcrumbs';
-import ProductPurchasePanel from '../../../../components/products/ProductPurchasePanel';
-import { categoryHref, getCategoryTrail } from '../../../../lib/categories';
-import { formatPrice, stars } from '../../../../lib/format';
-import { getProductById, getProductCategoryId, PRODUCTS } from '../../../../lib/products';
+import Breadcrumbs from '@/components/categories/Breadcrumbs';
+import ProductPurchasePanel from '@/components/products/ProductPurchasePanel';
+import { categoryHref, getCategoryTrail } from '@/lib/categories';
+import { formatPrice, stars } from '@/lib/format';
+import { getProductById, getProductCategoryId, PRODUCTS } from '@/lib/products';
 
 type Props = { params: Promise<{ productId: string }> };
 

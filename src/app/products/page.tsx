@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import CategoryCard from '../../components/categories/CategoryCard';
-import { CATEGORY_TREE } from '../../lib/categories';
+import CategoryCard from '@/components/categories/CategoryCard';
+import { CATEGORY_TREE } from '@/lib/categories';
 
 export const metadata: Metadata = {
   title: '商品分類',

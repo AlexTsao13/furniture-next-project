@@ -1,7 +1,7 @@
 'use client';
 
-import { useShop } from '../../lib/store';
-import { useToast } from '../../lib/toast-store';
+import { useShop } from '@/lib/store';
+import { useToast } from '@/lib/toast-store';
 
 export default function AddToCartButton({
   productId,

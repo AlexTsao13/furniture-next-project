@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { formatPrice } from '../../lib/format';
-import { useLastOrder } from '../../lib/last-order';
+import { formatPrice } from '@/lib/format';
+import { useLastOrder } from '@/lib/last-order';
 
 export default function OrderResult() {
   const lastOrder = useLastOrder();

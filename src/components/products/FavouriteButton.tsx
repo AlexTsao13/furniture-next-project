@@ -1,6 +1,6 @@
 'use client';
 
-import { useShop } from '../../lib/store';
+import { useShop } from '@/lib/store';
 
 export default function FavouriteButton({ productId, productName }: { productId: string; productName: string }) {
   const isFavourite = useShop((state) => state.favourites.includes(productId));

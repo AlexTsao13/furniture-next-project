@@ -1,7 +1,7 @@
 // 最近一筆訂單：只給結果頁顯示用。沒有資料庫，所以存在這次瀏覽的 sessionStorage；
 // 瀏覽器禁止 sessionStorage 時改存在記憶體，剛下單的人仍然看得到結果。
 import { useSyncExternalStore } from 'react';
-import type { Order } from './orders';
+import type { Order } from '@/lib/orders';
 
 export const LAST_ORDER_KEY = 'mujing-last-order';
 

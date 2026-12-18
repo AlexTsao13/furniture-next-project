@@ -1,9 +1,9 @@
 // 建立訂單：只在伺服器使用。格式已由 createOrderSchema 驗證，這裡檢查需要讀資料的部分並重新計價。
-import { findCoupon } from './coupons';
-import { colourName } from './format';
-import { calculateTotals } from './pricing';
-import { getProductById, type Product } from './products';
-import type { CreateOrderInput, PaymentMethod } from './schemas';
+import { findCoupon } from '@/lib/coupons';
+import { colourName } from '@/lib/format';
+import { calculateTotals } from '@/lib/pricing';
+import { getProductById, type Product } from '@/lib/products';
+import type { CreateOrderInput, PaymentMethod } from '@/lib/schemas';
 
 export interface OrderLine {
   productId: string;

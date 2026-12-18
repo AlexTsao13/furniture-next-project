@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useShop, useShopHydrated } from '../../lib/store';
-import { badgeClass, headerIconClass } from './headerStyles';
+import { useShop, useShopHydrated } from '@/lib/store';
+import { badgeClass, headerIconClass } from '@/components/layout/headerStyles';
 
 export default function FavouritesLink() {
   const hydrated = useShopHydrated();

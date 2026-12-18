@@ -2,9 +2,9 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import type { Coupon } from '../../lib/coupons';
-import { fetchCoupon, queryKeys } from '../../lib/queries';
-import { useShop } from '../../lib/store';
+import type { Coupon } from '@/lib/coupons';
+import { fetchCoupon, queryKeys } from '@/lib/queries';
+import { useShop } from '@/lib/store';
 
 export default function CouponForm({ coupon }: { coupon: Coupon | null }) {
   const couponCode = useShop((state) => state.couponCode);

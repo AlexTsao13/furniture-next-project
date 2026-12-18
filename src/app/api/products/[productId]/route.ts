@@ -1,4 +1,4 @@
-import { getProductById, getProductCategoryId } from '../../../../lib/products';
+import { getProductById, getProductCategoryId } from '@/lib/products';
 
 export async function GET(
   _request: Request,

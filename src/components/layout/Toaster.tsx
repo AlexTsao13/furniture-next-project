@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect } from 'react';
-import { useToast } from '../../lib/toast-store';
+import { useToast } from '@/lib/toast-store';
 
 const TOAST_DURATION = 3000;
 

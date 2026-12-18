@@ -1,9 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import CategoryCard from '../components/categories/CategoryCard';
-import ProductCard from '../components/products/ProductCard';
-import { CATEGORY_TREE } from '../lib/categories';
-import { getFeaturedProducts } from '../lib/products';
+import CategoryCard from '@/components/categories/CategoryCard';
+import ProductCard from '@/components/products/ProductCard';
+import { CATEGORY_TREE } from '@/lib/categories';
+import { getFeaturedProducts } from '@/lib/products';
 
 const SERVICES = [
   {

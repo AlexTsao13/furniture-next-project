@@ -1,5 +1,5 @@
-import { formatPrice } from '../../lib/format';
-import { FREE_SHIPPING_THRESHOLD, type PriceSummary } from '../../lib/pricing';
+import { formatPrice } from '@/lib/format';
+import { FREE_SHIPPING_THRESHOLD, type PriceSummary } from '@/lib/pricing';
 
 export default function FreeShippingProgress({ summary }: { summary: PriceSummary }) {
   const afterDiscount = summary.subtotal - summary.discount;

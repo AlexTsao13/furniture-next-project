@@ -1,11 +1,11 @@
 'use client';
 
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import type { Coupon } from '../../lib/coupons';
-import { calculateTotals, type PriceSummary } from '../../lib/pricing';
-import type { Product } from '../../lib/products';
-import { fetchCoupon, fetchProductsByIds, queryKeys } from '../../lib/queries';
-import { useShop, useShopHydrated, type CartItem } from '../../lib/store';
+import type { Coupon } from '@/lib/coupons';
+import { calculateTotals, type PriceSummary } from '@/lib/pricing';
+import type { Product } from '@/lib/products';
+import { fetchCoupon, fetchProductsByIds, queryKeys } from '@/lib/queries';
+import { useShop, useShopHydrated, type CartItem } from '@/lib/store';
 
 export interface CartLine {
   item: CartItem;

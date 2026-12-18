@@ -1,8 +1,8 @@
-import type { Coupon } from './coupons';
-import type { Order } from './orders';
-import type { Product } from './products';
-import type { CreateOrderInput } from './schemas';
-import type { ProductSort } from './sort';
+import type { Coupon } from '@/lib/coupons';
+import type { Order } from '@/lib/orders';
+import type { Product } from '@/lib/products';
+import type { CreateOrderInput } from '@/lib/schemas';
+import type { ProductSort } from '@/lib/sort';
 
 interface ApiResult<T> {
   data?: T;

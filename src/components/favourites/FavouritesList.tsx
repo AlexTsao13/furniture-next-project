@@ -2,10 +2,10 @@
 
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
-import { fetchProductsByIds, queryKeys } from '../../lib/queries';
-import { useShop, useShopHydrated } from '../../lib/store';
-import ProductCard from '../products/ProductCard';
-import ProductGridSkeleton from '../products/ProductGridSkeleton';
+import { fetchProductsByIds, queryKeys } from '@/lib/queries';
+import { useShop, useShopHydrated } from '@/lib/store';
+import ProductCard from '@/components/products/ProductCard';
+import ProductGridSkeleton from '@/components/products/ProductGridSkeleton';
 
 export default function FavouritesList() {
   const hydrated = useShopHydrated();

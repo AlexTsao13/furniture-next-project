@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { colourName } from '../../lib/format';
-import { useShop } from '../../lib/store';
-import { useToast } from '../../lib/toast-store';
-import FavouriteButton from './FavouriteButton';
+import { colourName } from '@/lib/format';
+import { useShop } from '@/lib/store';
+import { useToast } from '@/lib/toast-store';
+import FavouriteButton from '@/components/products/FavouriteButton';
 
 export default function ProductPurchasePanel({
   productId,

@@ -1,6 +1,6 @@
-import { getCategoryById } from '../../../lib/categories';
-import { listProducts } from '../../../lib/products';
-import { productsQuerySchema } from '../../../lib/schemas';
+import { getCategoryById } from '@/lib/categories';
+import { listProducts } from '@/lib/products';
+import { productsQuerySchema } from '@/lib/schemas';
 
 export function GET(request: Request) {
   const searchParams = new URL(request.url).searchParams;

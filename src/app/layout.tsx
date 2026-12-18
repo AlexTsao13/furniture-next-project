@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { Noto_Sans_TC, Noto_Serif_TC } from 'next/font/google';
-import SiteFooter from '../components/layout/SiteFooter';
-import SiteHeader from '../components/layout/SiteHeader';
-import StoreHydrator from '../components/layout/StoreHydrator';
-import Toaster from '../components/layout/Toaster';
-import QueryProvider from '../components/providers/QueryProvider';
+import SiteFooter from '@/components/layout/SiteFooter';
+import SiteHeader from '@/components/layout/SiteHeader';
+import StoreHydrator from '@/components/layout/StoreHydrator';
+import Toaster from '@/components/layout/Toaster';
+import QueryProvider from '@/components/providers/QueryProvider';
 import './globals.css';
 
 // 字型由 Next.js 在 build 時下載並自行提供；中文字依 unicode-range 分段，用到才下載。

@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import Breadcrumbs from '../../../../components/categories/Breadcrumbs';
-import CategoryCard from '../../../../components/categories/CategoryCard';
-import ProductCard from '../../../../components/products/ProductCard';
-import { categoryHref, getAllCategoryPaths, getCategoryTrailByPath } from '../../../../lib/categories';
-import { listProducts } from '../../../../lib/products';
+import Breadcrumbs from '@/components/categories/Breadcrumbs';
+import CategoryCard from '@/components/categories/CategoryCard';
+import ProductCard from '@/components/products/ProductCard';
+import { categoryHref, getAllCategoryPaths, getCategoryTrailByPath } from '@/lib/categories';
+import { listProducts } from '@/lib/products';
 
 type Props = { params: Promise<{ categoryPath: string[] }> };
 

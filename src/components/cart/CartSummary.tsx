@@ -1,6 +1,6 @@
-import type { Coupon } from '../../lib/coupons';
-import { formatPrice } from '../../lib/format';
-import type { PriceSummary } from '../../lib/pricing';
+import type { Coupon } from '@/lib/coupons';
+import { formatPrice } from '@/lib/format';
+import type { PriceSummary } from '@/lib/pricing';
 
 export default function CartSummary({ summary, coupon }: { summary: PriceSummary; coupon: Coupon | null }) {
   return (

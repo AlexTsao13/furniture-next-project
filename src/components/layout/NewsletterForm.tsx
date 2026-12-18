@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useToast } from '../../lib/toast-store';
+import { useToast } from '@/lib/toast-store';
 
 export default function NewsletterForm() {
   const [email, setEmail] = useState('');

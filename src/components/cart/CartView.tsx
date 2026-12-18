@@ -1,12 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { qtyInCart, useShop } from '../../lib/store';
-import CartLineItem from './CartLineItem';
-import CartSummary from './CartSummary';
-import CouponForm from './CouponForm';
-import FreeShippingProgress from './FreeShippingProgress';
-import { useCartDetails } from './useCartDetails';
+import { qtyInCart, useShop } from '@/lib/store';
+import CartLineItem from '@/components/cart/CartLineItem';
+import CartSummary from '@/components/cart/CartSummary';
+import CouponForm from '@/components/cart/CouponForm';
+import FreeShippingProgress from '@/components/cart/FreeShippingProgress';
+import { useCartDetails } from '@/components/cart/useCartDetails';
 
 export default function CartView() {
   const { isLoading, error, lines, coupon, summary, itemCount } = useCartDetails();

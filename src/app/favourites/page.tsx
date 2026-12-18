@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import FavouritesList from '../../components/favourites/FavouritesList';
+import FavouritesList from '@/components/favourites/FavouritesList';
 
 export const metadata: Metadata = {
   title: '我的收藏',

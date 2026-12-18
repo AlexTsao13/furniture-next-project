@@ -1,9 +1,9 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { useShop, useShopHydrated } from '../../lib/store';
-import MiniCartDialog from '../cart/MiniCartDialog';
-import { badgeClass, headerIconClass } from './headerStyles';
+import { useShop, useShopHydrated } from '@/lib/store';
+import MiniCartDialog from '@/components/cart/MiniCartDialog';
+import { badgeClass, headerIconClass } from '@/components/layout/headerStyles';
 
 export default function CartButton() {
   const hydrated = useShopHydrated();
